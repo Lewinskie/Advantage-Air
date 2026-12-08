@@ -149,7 +149,7 @@ export function Careers() {
                     borderColor:
                       filterDept === d ? "#871B1A" : "rgba(217,173,39,0.15)",
 
-                    color: filterDept === d ? "#F5F3EF" : "#7C7C7C",
+                    color: filterDept === d ? "#F5F3EF" : "var(--theme-muted)",
 
                     background: filterDept === d ? "#871B1A" : "transparent",
                   }}

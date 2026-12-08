@@ -52,7 +52,7 @@ export function About() {
             alt="Aircraft cockpit instruments"
             className="w-full h-auto object-cover relative z-10"
           />
-          <div className="absolute bottom-4 right-4 z-20 bg-[#871B1A] px-5 py-3">
+          <div className="theme-dark-surface absolute bottom-4 right-4 z-20 bg-[#871B1A] px-5 py-3">
             <span className="font-display font-700 text-[2rem] text-[#F5F3EF] leading-none">
               5+
             </span>

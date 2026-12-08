@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { Footer } from "./components/layout/Footer";
 import { Nav } from "./components/layout/Nav";
@@ -18,6 +18,41 @@ import { VisionMission } from "./components/sections/VisionMission";
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [themeOverride, setThemeOverride] = useState<"dark" | "light" | null>(() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch (error) {
+      console.warn("Could not read the saved theme preference.", error);
+      return null;
+    }
+  });
+  const [systemTheme, setSystemTheme] = useState<"dark" | "light">(() =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+  );
+  const theme = themeOverride ?? systemTheme;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateSystemTheme = () => setSystemTheme(preference.matches ? "dark" : "light");
+    updateSystemTheme();
+    preference.addEventListener("change", updateSystemTheme);
+    return () => preference.removeEventListener("change", updateSystemTheme);
+  }, []);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setThemeOverride(nextTheme);
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch (error) {
+      console.warn("Could not save the theme preference.", error);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -30,7 +65,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <Nav scrolled={scrolled} />
+      <Nav
+        scrolled={scrolled}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
       <Hero />
       <CeoMessage />
       <About />

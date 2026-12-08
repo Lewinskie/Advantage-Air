@@ -125,7 +125,7 @@ export function VisionMission() {
         </div>
       </div>
 
-      <div className="bg-[#871B1A] px-6 py-24 md:px-12">
+      <div className="theme-dark-surface bg-[#871B1A] px-6 py-24 md:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:items-end">
             <div>

@@ -66,7 +66,7 @@ export function Fleet() {
           ))}
         </div>
         <div className="grid overflow-hidden border border-[rgba(217,173,39,0.2)] bg-[#2e2a2b] md:grid-cols-[1.15fr_0.85fr]">
-          <div className="group relative aspect-[4/3] overflow-hidden bg-[#231F20] md:aspect-auto md:min-h-[460px]">
+          <div className="theme-dark-surface group relative aspect-[4/3] overflow-hidden bg-[#231F20] md:aspect-auto md:min-h-[460px]">
             <img
               key={currentPhoto?.id}
               src={currentPhoto?.url ?? aircraft.img}

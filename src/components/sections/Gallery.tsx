@@ -42,7 +42,7 @@ export function Gallery() {
               style={{
                 borderColor:
                   filter === cat ? "#D9AD27" : "rgba(217,173,39,0.2)",
-                color: filter === cat ? "#D9AD27" : "#7C7C7C",
+                color: filter === cat ? "var(--theme-accent)" : "var(--theme-muted)",
                 background:
                   filter === cat ? "rgba(217,173,39,0.08)" : "transparent",
               }}
@@ -65,7 +65,7 @@ export function Gallery() {
                 className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 style={{ aspectRatio: i % 3 === 1 ? "4/5" : "4/3" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[rgba(35,31,32,0.85)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+              <div className="theme-dark-surface absolute inset-0 bg-gradient-to-t from-[rgba(35,31,32,0.85)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                 <div className="font-mono-data text-[0.6rem] tracking-widest uppercase text-[#D9AD27] mb-1">
                   {photo.category}
                 </div>
@@ -80,7 +80,7 @@ export function Gallery() {
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[rgba(35,31,32,0.97)]"
+          className="theme-dark-surface fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[rgba(35,31,32,0.97)]"
           onClick={() => setLightbox(null)}
         >
           <button className="absolute top-6 right-6 text-[#7C7C7C] hover:text-[#D9AD27] text-4xl transition-colors z-10">

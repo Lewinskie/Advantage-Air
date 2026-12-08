@@ -179,14 +179,14 @@ export function Contact() {
             required
             style={{
               appearance: "none",
-              backgroundColor: "#231F20",
-              color: form.type ? "#F5F3EF" : "#7C7C7C",
+              backgroundColor: "var(--theme-input-background)",
+              color: form.type ? "var(--theme-text)" : "var(--theme-muted)",
             }}
           >
             <option
               value=""
               disabled
-              style={{ backgroundColor: "#231F20", color: "#7C7C7C" }}
+              style={{ backgroundColor: "var(--theme-input-background)", color: "var(--theme-muted)" }}
             >
               Service Type
             </option>
@@ -200,7 +200,7 @@ export function Contact() {
             ].map((o) => (
               <option
                 key={o}
-                style={{ backgroundColor: "#231F20", color: "#F5F3EF" }}
+                style={{ backgroundColor: "var(--theme-input-background)", color: "var(--theme-text)" }}
               >
                 {o}
               </option>
