@@ -75,9 +75,9 @@ export function VisionMission() {
           <div className="mb-12 max-w-2xl">
             <span className="section-label mb-4 block">Our Values</span>
             <h2 className="font-display text-5xl font-800 uppercase leading-tight text-[#F5F3EF]">
-              How we carry
+              WHO WE ARE AND
               <br />
-              <span className="text-[#D9AD27]">ourselves.</span>
+              <span className="text-[#D9AD27]">WHAT WE STAND FOR.</span>
             </h2>
           </div>
           <div className="grid gap-px bg-[rgba(217,173,39,0.2)] sm:grid-cols-2 lg:grid-cols-3">

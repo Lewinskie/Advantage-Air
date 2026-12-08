@@ -1,45 +1,108 @@
 import { useState } from "react";
 
 import { DEFAULT_JOBS, type Job } from "../../data/siteData";
-import { Modal, inputClass } from "../ui/Modal";
 
 export function Careers() {
-  const jobs: Job[] = DEFAULT_JOBS;
+  const jobs: Job[] = DEFAULT_JOBS.filter(
+    (job) => new Date(`${job.closing}T23:59:59`).getTime() >= Date.now(),
+  );
+
   const [selected, setSelected] = useState<Job | null>(null);
-  const [applyOpen, setApplyOpen] = useState(false);
+
   const [filterDept, setFilterDept] = useState("All");
-  const [applyForm, setApplyForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    cv: "",
-    letter: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
 
   const departments = [
     "All",
+
     ...Array.from(new Set(jobs.map((j) => j.department))),
   ];
+
   const visible =
     filterDept === "All"
       ? jobs
       : jobs.filter((j) => j.department === filterDept);
 
-  const submitApplication = () => {
-    setSubmitted(true);
-    setTimeout(() => {
-      setApplyOpen(false);
-      setSubmitted(false);
-      setApplyForm({ name: "", email: "", phone: "", cv: "", letter: "" });
-    }, 2500);
+  const daysUntilClose = (closing: string) => {
+    const closingDate = new Date(`${closing}T23:59:59`);
+
+    const diff = Math.ceil((closingDate.getTime() - Date.now()) / 86400000);
+
+    return diff > 0 ? `${diff} days remaining` : "Closed";
   };
 
-  const daysUntilClose = (closing: string) => {
-    const diff = Math.ceil(
-      (new Date(closing).getTime() - Date.now()) / 86400000,
+  const renderDetails = (job: Job) => {
+    const closingDate = new Date(job.closing).toLocaleDateString("en-ZA", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+
+    const detailSections = [
+      { title: "Accountability", items: job.accountabilities },
+      { title: "Authority", items: job.authorities },
+      { title: "Responsibilities", items: job.responsibilities },
+      { title: "Requirements", items: job.requirements },
+    ].filter((section) => section.items?.length);
+
+    return (
+      <div>
+        <span className="section-label mb-3 block break-words [overflow-wrap:anywhere]">
+          {job.department}
+        </span>
+        <h3 className="mb-3 break-words [overflow-wrap:anywhere] text-pretty font-display font-800 uppercase text-[#F5F3EF] text-2xl sm:text-3xl leading-tight">
+          {job.title}
+        </h3>
+        <div className="flex flex-wrap gap-2 mb-6">
+          <span className="max-w-full break-words [overflow-wrap:anywhere] font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 bg-[rgba(135,27,26,0.2)] text-[#a82221]">
+            {job.type}
+          </span>
+          <span className="max-w-full break-words [overflow-wrap:anywhere] font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 border border-[rgba(217,173,39,0.15)] text-[#7C7C7C]">
+            {job.location}
+          </span>
+          <span className="max-w-full break-words [overflow-wrap:anywhere] font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 text-[#7C7C7C]">
+            Closes: {closingDate}
+          </span>
+        </div>
+        <span className="gold-rule mb-6" />
+        <p className="mb-6 max-w-prose break-words [overflow-wrap:anywhere] whitespace-pre-line text-sm leading-7 text-[#a8a8a8] sm:text-base">
+          {job.description}
+        </p>
+        <div className="mb-8 flex flex-col gap-6">
+          {detailSections.map((section) => (
+            <div key={section.title}>
+              <div className="font-mono-data text-[0.6rem] tracking-widest uppercase text-[#D9AD27] mb-3">
+                {section.title}
+              </div>
+              <ul className="flex flex-col gap-2">
+                {section.items?.map((item, i) => (
+                  <li
+                    key={i}
+                    className="flex min-w-0 items-start gap-3 text-sm text-[#a8a8a8]"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-[#871B1A] shrink-0 mt-2" />
+                    <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="border-t border-[rgba(217,173,39,0.15)] pt-6 text-sm leading-7 text-[#a8a8a8]">
+          If you meet the requirements and are interested in this opportunity,
+          submit your application to{" "}
+          <a
+            href={`mailto:career@advantageairtravel.com?subject=${encodeURIComponent(`Application for ${job.title}`)}`}
+            className="break-words [overflow-wrap:anywhere] text-[#D9AD27] underline underline-offset-4 transition-colors hover:text-[#F5F3EF]"
+          >
+            career@advantageairtravel.com
+          </a>{" "}
+          on or before{" "}
+          <span className="text-sm text-[#D9AD27]">{closingDate}</span>.
+        </p>
+      </div>
     );
-    return diff > 0 ? `${diff} days remaining` : "Closed";
   };
 
   return (
@@ -63,227 +126,114 @@ export function Careers() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-8">
-          {departments.map((d) => (
-            <button
-              key={d}
-              onClick={() => setFilterDept(d)}
-              className="font-mono-data text-[0.65rem] tracking-widest uppercase px-3 py-2 border transition-colors"
-              style={{
-                borderColor:
-                  filterDept === d ? "#871B1A" : "rgba(217,173,39,0.15)",
-                color: filterDept === d ? "#F5F3EF" : "#7C7C7C",
-                background: filterDept === d ? "#871B1A" : "transparent",
-              }}
-            >
-              {d}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid md:grid-cols-[2fr_3fr] gap-4">
-          <div className="flex flex-col gap-2">
-            {visible.length === 0 && (
-              <div className="p-8 border border-[rgba(217,173,39,0.1)] text-[#7C7C7C] text-sm text-center">
-                No positions in this department.
-              </div>
-            )}
-            {visible.map((job) => {
-              const closed = new Date(job.closing) < new Date();
-              return (
-                <div
-                  key={job.id}
-                  onClick={() => setSelected(job)}
-                  className="group p-5 border cursor-pointer transition-all"
-                  style={{
-                    borderColor:
-                      selected?.id === job.id
-                        ? "#D9AD27"
-                        : "rgba(217,173,39,0.15)",
-                    background:
-                      selected?.id === job.id
-                        ? "rgba(217,173,39,0.05)"
-                        : "transparent",
-                  }}
-                >
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-display font-700 uppercase text-[#F5F3EF] text-lg leading-tight group-hover:text-[#D9AD27] transition-colors">
-                      {job.title}
-                    </h3>
-                  </div>
-                  <div className="font-mono-data text-[0.6rem] tracking-widest uppercase text-[#7C7C7C] mb-3">
-                    {job.department}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 bg-[rgba(135,27,26,0.2)] text-[#a82221]">
-                      {job.type}
-                    </span>
-                    <span className="font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 border border-[rgba(217,173,39,0.15)] text-[#7C7C7C]">
-                      {job.location}
-                    </span>
-                    <span
-                      className={`font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 ${closed ? "text-[#7C7C7C]" : "text-[#D9AD27]"}`}
-                    >
-                      {daysUntilClose(job.closing)}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="border border-[rgba(217,173,39,0.15)] p-8 min-h-64">
-            {!selected ? (
-              <div className="h-full flex items-center justify-center text-[#7C7C7C] text-sm">
-                Select a position to view details
-              </div>
-            ) : (
-              <div>
-                <span className="section-label mb-3 block">
-                  {selected.department}
-                </span>
-                <h3 className="font-display font-800 uppercase text-[#F5F3EF] text-3xl mb-2">
-                  {selected.title}
-                </h3>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  <span className="font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 bg-[rgba(135,27,26,0.2)] text-[#a82221]">
-                    {selected.type}
-                  </span>
-                  <span className="font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 border border-[rgba(217,173,39,0.15)] text-[#7C7C7C]">
-                    {selected.location}
-                  </span>
-                  <span className="font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 text-[#7C7C7C]">
-                    Closes:{" "}
-                    {new Date(selected.closing).toLocaleDateString("en-ZA", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
-                <span className="gold-rule mb-6" />
-                <p className="text-[#a8a8a8] text-sm leading-relaxed mb-6">
-                  {selected.description}
-                </p>
-                <div className="mb-8">
-                  <div className="font-mono-data text-[0.6rem] tracking-widest uppercase text-[#D9AD27] mb-3">
-                    Requirements
-                  </div>
-                  <ul className="flex flex-col gap-2">
-                    {selected.requirements.map((r, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-3 text-sm text-[#a8a8a8]"
-                      >
-                        <span className="w-1 h-1 rounded-full bg-[#871B1A] shrink-0 mt-2" />
-                        {r}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button
-                  onClick={() => setApplyOpen(true)}
-                  className="btn-primary text-sm"
-                >
-                  Apply Now
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <Modal
-        open={applyOpen}
-        onClose={() => {
-          setApplyOpen(false);
-          setSubmitted(false);
-        }}
-        title={`Apply — ${selected?.title ?? ""}`}
-      >
-        {submitted ? (
-          <div className="text-center py-8">
-            <div className="font-display font-700 uppercase text-[#D9AD27] text-3xl mb-3">
-              Application Received
-            </div>
+        {jobs.length === 0 ? (
+          <div className="border border-[rgba(217,173,39,0.15)] px-8 py-12 text-center">
+            <span className="section-label mb-4 block">No Open Positions</span>
+            <h3 className="font-display font-700 uppercase text-[#F5F3EF] text-2xl mb-3">
+              No vacancies at the moment
+            </h3>
             <p className="text-[#7C7C7C] text-sm">
-              Thank you, {applyForm.name}. Our HR team will review your
-              application and be in touch within 5 business days.
+              There are no open positions right now. Please check back soon for
+              future opportunities.
             </p>
           </div>
         ) : (
-          <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="section-label mb-2 block">Full Name</label>
-                <input
-                  className={inputClass}
-                  placeholder="Your full name"
-                  value={applyForm.name}
-                  onChange={(e) =>
-                    setApplyForm((p) => ({ ...p, name: e.target.value }))
-                  }
-                />
+          <>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {departments.map((d) => (
+                <button
+                  key={d}
+                  onClick={() => setFilterDept(d)}
+                  className="font-mono-data text-[0.65rem] tracking-widest uppercase px-3 py-2 border transition-colors"
+                  style={{
+                    borderColor:
+                      filterDept === d ? "#871B1A" : "rgba(217,173,39,0.15)",
+
+                    color: filterDept === d ? "#F5F3EF" : "#7C7C7C",
+
+                    background: filterDept === d ? "#871B1A" : "transparent",
+                  }}
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <div className="flex flex-col gap-2">
+                {visible.length === 0 && (
+                  <div className="p-8 border border-[rgba(217,173,39,0.1)] text-[#7C7C7C] text-sm text-center">
+                    No positions in this department.
+                  </div>
+                )}
+                {visible.map((job) => {
+                  const closed =
+                    new Date(`${job.closing}T23:59:59`) < new Date();
+
+                  return (
+                    <div key={job.id} className="flex min-w-0 flex-col gap-2">
+                      <div
+                        onClick={() => setSelected(job)}
+                        className="group min-w-0 p-5 border cursor-pointer transition-all"
+                        style={{
+                          borderColor:
+                            selected?.id === job.id
+                              ? "#D9AD27"
+                              : "rgba(217,173,39,0.15)",
+
+                          background:
+                            selected?.id === job.id
+                              ? "rgba(217,173,39,0.05)"
+                              : "transparent",
+                        }}
+                      >
+                        <div className="flex items-start justify-between gap-2 mb-2">
+                          <h3 className="min-w-0 break-words [overflow-wrap:anywhere] text-pretty font-display font-700 uppercase text-[#F5F3EF] text-base sm:text-lg leading-snug group-hover:text-[#D9AD27] transition-colors">
+                            {job.title}
+                          </h3>
+                        </div>
+                        <div className="mb-3 break-words [overflow-wrap:anywhere] font-mono-data text-[0.6rem] tracking-widest uppercase text-[#7C7C7C]">
+                          {job.department}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="max-w-full break-words [overflow-wrap:anywhere] font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 bg-[rgba(135,27,26,0.2)] text-[#a82221]">
+                            {job.type}
+                          </span>
+                          <span className="max-w-full break-words [overflow-wrap:anywhere] font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 border border-[rgba(217,173,39,0.15)] text-[#7C7C7C]">
+                            {job.location}
+                          </span>
+                          <span
+                            className={`font-mono-data text-[0.55rem] tracking-wide uppercase px-2 py-1 ${
+                              closed ? "text-[#7C7C7C]" : "text-[#D9AD27]"
+                            }`}
+                          >
+                            {daysUntilClose(job.closing)}
+                          </span>
+                        </div>
+                      </div>
+                      {selected?.id === job.id && (
+                        <div className="min-w-0 border border-[rgba(217,173,39,0.15)] p-5 md:hidden">
+                          {renderDetails(job)}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-              <div>
-                <label className="section-label mb-2 block">Email</label>
-                <input
-                  className={inputClass}
-                  placeholder="you@example.com"
-                  type="email"
-                  value={applyForm.email}
-                  onChange={(e) =>
-                    setApplyForm((p) => ({ ...p, email: e.target.value }))
-                  }
-                />
+
+              <div className="hidden min-w-0 border border-[rgba(217,173,39,0.15)] p-6 sm:p-8 min-h-64 md:block">
+                {!selected ? (
+                  <div className="h-full flex items-center justify-center text-[#7C7C7C] text-sm">
+                    Select a position to view details
+                  </div>
+                ) : (
+                  renderDetails(selected)
+                )}
               </div>
             </div>
-            <div>
-              <label className="section-label mb-2 block">Phone Number</label>
-              <input
-                className={inputClass}
-                placeholder="+27 …"
-                type="tel"
-                value={applyForm.phone}
-                onChange={(e) =>
-                  setApplyForm((p) => ({ ...p, phone: e.target.value }))
-                }
-              />
-            </div>
-            <div>
-              <label className="section-label mb-2 block">
-                CV / Résumé Link
-              </label>
-              <input
-                className={inputClass}
-                placeholder="Link to your CV (Google Drive, Dropbox, etc.)"
-                value={applyForm.cv}
-                onChange={(e) =>
-                  setApplyForm((p) => ({ ...p, cv: e.target.value }))
-                }
-              />
-            </div>
-            <div>
-              <label className="section-label mb-2 block">Cover Letter</label>
-              <textarea
-                className={inputClass}
-                rows={5}
-                placeholder="Tell us why you'd be a great fit for this role…"
-                value={applyForm.letter}
-                onChange={(e) =>
-                  setApplyForm((p) => ({ ...p, letter: e.target.value }))
-                }
-              />
-            </div>
-            <button
-              onClick={submitApplication}
-              className="btn-primary text-sm self-start"
-            >
-              Submit Application
-            </button>
-          </div>
+          </>
         )}
-      </Modal>
+      </div>
     </section>
   );
 }

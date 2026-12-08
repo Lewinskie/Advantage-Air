@@ -6,24 +6,28 @@ export function CeoMessage() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20 items-start">
-          <div className="flex flex-col items-center md:items-start gap-6">
-            <div className="relative">
+          <div className="order-2 flex items-center gap-6 md:order-1 md:flex-col md:items-start">
+            <div className="relative w-28 shrink-0 sm:w-40 md:w-full md:max-w-[260px]">
               <div className="absolute -top-3 -left-3 w-full h-full border border-[rgba(217,173,39,0.25)]" />
               <img
                 src="/images/irene.png"
-                alt="CEO portrait"
-                className="relative z-10 w-56 md:w-full max-w-[260px] object-cover grayscale contrast-110"
+                alt="Irene Mutisya, CEO"
+                className="relative z-10 w-full object-cover grayscale contrast-110"
                 style={{
                   filter: "grayscale(10%) contrast(1.1) brightness(0.9)",
                 }}
               />
-              <div className="absolute bottom-0 left-0 right-0 z-20 bg-[#871B1A] px-4 py-3">
-                <div className="font-display font-700 text-[#F5F3EF] text-lg leading-tight">
-                  Irene Mutisya
-                </div>
-                <div className="font-mono-data text-[0.6rem] tracking-widest text-[rgba(245,243,239,0.7)] uppercase">
-                  Chief Executive Officer
-                </div>
+            </div>
+
+            <div className="min-w-0 md:hidden">
+              <div className="font-display font-300 italic text-[#D9AD27] text-3xl mb-2">
+                I. Mutisya
+              </div>
+              {/* <div className="font-display font-600 text-[#F5F3EF] text-lg">
+                Irene Mutisya
+              </div> */}
+              <div className="font-mono-data text-[0.6rem] tracking-widest text-[#7C7C7C] uppercase">
+                Chief Executive Officer — Advantage Air Travel
               </div>
             </div>
 
@@ -34,11 +38,17 @@ export function CeoMessage() {
               >
                 I. Mutisya
               </div>
+              {/* <div className="font-display font-600 text-[#F5F3EF] text-lg">
+                Irene Mutisya
+              </div> */}
+              <div className="font-mono-data text-[0.6rem] tracking-widest text-[#7C7C7C] uppercase">
+                Chief Executive Officer — Advantage Air Travel
+              </div>
               <div className="gold-rule mt-3" />
             </div>
           </div>
 
-          <div>
+          <div className="order-1 md:order-2">
             <span className="section-label mb-4 block">
               A Message from Our CEO
             </span>
@@ -72,22 +82,13 @@ export function CeoMessage() {
                 to the ever-changing environment.
               </p>
               <p>
-                The global aviation industry is undergoing a fundamental
-                structural shift, especially in the sphere of the Covid-19
-                pandemic. The aviation industry is faced with uncertainty,
-                travelling restrictions, excess capacity, rising costs,
-                competition, and a deteriorating economic climate, therefore
-                airlines must innovate to ensure their continued survival and
-                profitability. For many airlines, survival depends on their
-                ability to develop new business models to enable them to adapt
-                to the ever-changing environment. In the last two years,
-                Advantage Air Travel Limited has strategically invested in and
-                expanded its cargo operations to capitalize on the present gap
-                in the regional market. We have made it our strategic priority
-                to build our core competencies and long-term competitive
-                advantages whilst still maintaining the highest level of safety,
-                quality and reliability to meet our client’s operational
-                requirements.
+                In the last two years, Advantage Air Travel Limited has
+                strategically invested in and expanded its cargo operations to
+                capitalize on the present gap in the regional market. We have
+                made it our strategic priority to build our core competencies
+                and long-term competitive advantages whilst still maintaining
+                the highest level of safety, quality and reliability to meet our
+                client’s operational requirements.
               </p>
               <p>
                 What sets Advantage Air Travel apart is not the size of our
@@ -129,20 +130,6 @@ export function CeoMessage() {
                 For our team, our customers, and our community. Thank you for
                 choosing us to be your friend in the skies
               </p>
-            </div>
-
-            <div className="mt-8 flex items-center gap-6">
-              <div className="md:hidden font-display font-300 italic text-[#D9AD27] text-3xl">
-                I. Mutisya
-              </div>
-              <div>
-                <div className="font-display font-600 text-[#F5F3EF] text-lg">
-                  Irene Mutisya
-                </div>
-                <div className="font-mono-data text-[0.6rem] tracking-widest text-[#7C7C7C] uppercase">
-                  Chief Executive Officer — Advantage Air Travel
-                </div>
-              </div>
             </div>
           </div>
         </div>

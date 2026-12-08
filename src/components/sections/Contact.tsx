@@ -95,18 +95,18 @@ export function Contact() {
                 label: "Head Office",
                 text: "Titan Hanger, 3rd floor, Wilson Airport\nNairobi, P.O BOX 3753-0056, Kenya",
               },
-              {
-                label: "Nairobi Hub",
-                text: "Jomo Kenyatta International Airport\nNairobi, Kenya",
-              },
+              // {
+              //   label: "Nairobi Hub",
+              //   text: "Jomo Kenyatta International Airport\nNairobi, Kenya",
+              // },
               {
                 label: "24/7 Operations",
-                text: "+27 (0) 11 000 0000\nops@advantageairtravel.com",
+                text: "+254 777 140 110\nops@advantageairtravel.com",
               },
-              {
-                label: "Charter Sales",
-                text: "+27 (0) 11 000 0001\ncharters@advantageairtravel.com",
-              },
+              // {
+              //   label: "Charter Sales",
+              //   text: "+27 (0) 11 000 0001\ncharters@advantageairtravel.com",
+              // },
             ].map(({ label, text }) => (
               <div key={label}>
                 <div className="font-mono-data text-[0.6rem] tracking-widest uppercase text-[#D9AD27] mb-1">

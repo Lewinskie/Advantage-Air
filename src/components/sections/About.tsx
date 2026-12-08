@@ -26,7 +26,9 @@ export function About() {
             Advantage Air has an aircraft fleet of Four(4) Fokker 50 Freighters
             and One(1) CRJ-200 Freighter.
           </p>
-          <ul className="flex flex-col gap-3">
+          
+          {/* to update soon  */}
+          {/* <ul className="flex flex-col gap-3">
             {[
               "IATA Certified Operator",
               "ISO 9001:2015 Quality Management",
@@ -41,7 +43,7 @@ export function About() {
                 {item}
               </li>
             ))}
-          </ul>
+          </ul> */}
         </div>
         <div className="relative">
           <div className="absolute -top-4 -left-4 w-full h-full border border-[rgba(217,173,39,0.2)]" />
@@ -52,7 +54,7 @@ export function About() {
           />
           <div className="absolute bottom-4 right-4 z-20 bg-[#871B1A] px-5 py-3">
             <span className="font-display font-700 text-[2rem] text-[#F5F3EF] leading-none">
-              8+
+              5+
             </span>
             <div className="font-mono-data text-[0.6rem] tracking-widest text-[rgba(245,243,239,0.7)] uppercase">
               Years Experience

@@ -2,8 +2,8 @@ export function CTA() {
   return (
     <section className="relative py-32 px-6 md:px-12 overflow-hidden">
       <img
-        src="https://images.unsplash.com/photo-1772354967311-167285eaa5f5?w=1600&h=700&fit=crop&auto=format"
-        alt="Luxury private jet cabin"
+        src="/images/WhatsApp-Image-2022-01-19-at-11.54.28-9.jpeg?w=1600&h=700&fit=crop&auto=format"
+        alt="fokker on runway"
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-[rgba(35,31,32,0.85)]" />
